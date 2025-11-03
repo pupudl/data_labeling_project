@@ -1,0 +1,10 @@
+{
+  "task_id": 45,
+  "filename": "dataset-1_bow_angry_001.bvh",
+  "annotator": "111",
+  "start_frame": 11,
+  "end_frame": 75,
+  "in_place": true,
+  "description": "鞠躬",
+  "submitted_at": "2025-11-03T09:17:10.664856Z"
+}

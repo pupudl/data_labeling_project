@@ -1,0 +1,10 @@
+{
+  "task_id": 50,
+  "filename": "dataset-1_run_active_001.bvh",
+  "annotator": "111",
+  "start_frame": 0,
+  "end_frame": 70,
+  "in_place": true,
+  "description": "跑步",
+  "submitted_at": "2025-11-03T09:18:56.274446Z"
+}
