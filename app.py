@@ -7,8 +7,9 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Optional, Dict, Any
 
-from flask import Flask, jsonify, request, send_file, render_template, abort
+from flask import Flask, jsonify, request, send_file, render_template, abort, send_from_directory
 from flask_cors import CORS
+import mimetypes
 
 BASE_DIR = Path(__file__).parent.resolve()
 DATA_DIR = BASE_DIR / "data" / "bvh"
@@ -16,6 +17,11 @@ ANNOTATIONS_DIR = BASE_DIR / "annotations"
 DB_PATH = BASE_DIR / "tasks.db"
 
 TASK_LEASE_HOURS = int(os.getenv("TASK_LEASE_HOURS", "24"))
+
+# 修正 Windows 上 Python mimetypes 可能将 .js 解析为 text/plain 的问题
+mimetypes.add_type("application/javascript", ".js")
+mimetypes.add_type("text/javascript", ".mjs")
+mimetypes.add_type("text/css", ".css")
 
 def create_app() -> Flask:
     app = Flask(__name__, static_folder="static", template_folder="templates")
@@ -30,6 +36,29 @@ def create_app() -> Flask:
     @app.get("/")
     def index():
         return render_template("index.html")
+
+    # 显式为关键静态资源设置正确的 MIME，绕过系统 mimetypes 差异
+    @app.get("/static/js/app.js")
+    def static_app_js():
+        return send_from_directory(BASE_DIR / "static" / "js", "app.js", mimetype="application/javascript")
+
+    @app.get("/static/css/style.css")
+    def static_style_css():
+        return send_from_directory(BASE_DIR / "static" / "css", "style.css", mimetype="text/css")
+
+    @app.after_request
+    def ensure_mime_types(response):
+        # 仅修正本服务静态资源被错误标记为 text/plain 的情况
+        ctype = (response.headers.get("Content-Type") or "").lower()
+        path = (request.path or "").lower()
+        if path.startswith("/static/"):
+            if path.endswith(".js") and ("javascript" not in ctype):
+                response.headers["Content-Type"] = "application/javascript; charset=utf-8"
+            elif path.endswith(".mjs") and ("javascript" not in ctype):
+                response.headers["Content-Type"] = "text/javascript; charset=utf-8"
+            elif path.endswith(".css") and ("text/css" not in ctype):
+                response.headers["Content-Type"] = "text/css; charset=utf-8"
+        return response
 
     @app.get("/api/next_task")
     def api_next_task():

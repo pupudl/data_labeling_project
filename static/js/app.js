@@ -1,6 +1,9 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { BVHLoader } from 'three/addons/loaders/BVHLoader.js';
+import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import { BVHLoader } from 'https://unpkg.com/three@0.160.0/examples/jsm/loaders/BVHLoader.js';
+
+// 兼容 ES Module 环境下的全局 axios
+const axios = window.axios;
 
 let scene, camera, renderer, controls;
 let mixer = null;
