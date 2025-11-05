@@ -10,9 +10,9 @@
 │  └─ index.html               # 前端页面
 ├─ static/
 │  ├─ js/
-│  │  └─ viewer.js            # 三维视图与交互逻辑
+│  │  └─ app.js            # 三维视图与交互逻辑
 │  └─ css/
-│     └─ styles.css
+│     └─ style.css
 ├─ data/
 │  └─ bvh/                     # 放置 .bvh 文件的目录
 └─ annotations/                # 提交的 .json 标注输出目录
@@ -53,9 +53,4 @@ python app.py
 - `HOST`（默认 `127.0.0.1`）
 - `PORT`（默认 `8080`）
 - `TASK_LEASE_HOURS`（默认 `24`）
-
-## 备注
-- 前端帧数以 30fps 粗略估计；若需精准帧数，可在后端解析 BVH 帧率并返回。
-- 若需要用户登录/鉴权，可在 API 层加入鉴权机制并限制静态资源访问。
-
 
